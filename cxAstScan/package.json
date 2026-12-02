@@ -6,13 +6,13 @@
   "overrides": {
     "semver": "^7.5.2",
     "underscore": "^1.13.8",
-    "qs": "^6.16.0",
+    "qs": "^6.16.2",
     "brace-expansion": "2.1.7",
     "tar": "8.0.3",
     "js-yaml": "4.3.2",
     "browserslist": "4.28.7",
     "adm-zip": "0.6.1",
-    "follow-redirects": "1.16.1",
+    "follow-redirects": "1.16.2",
     "azure-pipelines-task-lib": {
       "minimatch": {
         ".": "11.0.1",
