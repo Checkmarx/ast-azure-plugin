@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@Checkmarx/ast-cli-javascript-wrapper-runtime-cli": "1.0.44",
+    "@Checkmarx/ast-cli-javascript-wrapper-runtime-cli": "1.0.46",
     "azure-pipelines-task-lib": "5.281.0"
   },
   "overrides": {
@@ -8,7 +8,7 @@
     "underscore": "^1.13.8",
     "qs": "^6.16.0",
     "brace-expansion": "2.1.7",
-    "tar": "7.5.21",
+    "tar": "8.0.3",
     "js-yaml": "4.3.2",
     "browserslist": "4.28.7",
     "adm-zip": "0.6.1",
