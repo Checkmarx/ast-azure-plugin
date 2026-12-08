@@ -35,7 +35,8 @@ jobs:
 
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 20
+          # Build and test on Node 24, the task's primary runtime.
+          node-version: 24
           registry-url: https://npm.echohq.com/
 
       - name: Configure registry auth
@@ -79,9 +80,10 @@ jobs:
       # Seed its cache with the Node installed by setup-node so no download is needed.
       - name: Seed task-lib Node cache
         run: |
-          DEST="$HOME/azure-pipelines-task-lib/_download/node20"
-          mkdir -p "$DEST/node-v20.13.1-linux-x64/bin"
-          ln -sf "$(command -v node)" "$DEST/node-v20.13.1-linux-x64/bin/node"
+          # Cache dir and version must match the Node 24 entry in task-lib 5.281.0 mock-test.js (v24.10.0).
+          DEST="$HOME/azure-pipelines-task-lib/_download/node24"
+          mkdir -p "$DEST/node-v24.10.0-linux-x64/bin"
+          ln -sf "$(command -v node)" "$DEST/node-v24.10.0-linux-x64/bin/node"
           touch "$DEST.completed"
 
       - name: Run tests

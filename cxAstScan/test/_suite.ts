@@ -3,7 +3,8 @@ import * as ttm from 'azure-pipelines-task-lib/mock-test';
 import * as assert from 'assert';
 import './getPluginVersion';
 
-const nodeVersion = 20;
+// Run the mock tests on Node 24 to match the task's primary Node24 handler.
+const nodeVersion = 24;
 describe('Task runner test', function () {
 
     it('should be success with api key', async function () {

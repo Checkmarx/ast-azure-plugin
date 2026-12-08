@@ -108,7 +108,7 @@ ast-azure-plugin/
 
 ### Languages & Runtime
 - **TypeScript** 5.6.3+ - Primary development language
-- **Node.js** 20.0+ - Runtime requirement (specified in `cxAstScan/task.json` as Node20_1)
+- **Node.js** 24 - Primary runtime (`Node24` in `cxAstScan/task.json`, with `Node20_1` kept as fallback for older agents)
 - **ES2015** - Compilation target for backward compatibility
 
 ### Core Dependencies
@@ -254,7 +254,7 @@ import { getConfiguration } from "./Utils";
 
 ### Development Constraints
 
-1. **Node.js Minimum Version**: Must support Node.js 20.0+ (specified in `cxAstScan/task.json` as Node20_1)
+1. **Node.js Minimum Version**: Primary runtime is Node.js 24 (`Node24` in `cxAstScan/task.json`); keep `Node20_1` as a fallback for agents without Node 24
 2. **CLI Tool**: The Checkmarx One CLI is downloaded at runtime from `download.checkmarx.com` (users must whitelist this domain)
 3. **No Bundling of CLI**: Since v3.0.0+, the CLI tool is not bundled with the plugin to reduce package size
 4. **Azure DevOps Compatibility**: Must work with current and 2-3 prior versions of Azure DevOps
