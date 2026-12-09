@@ -139,7 +139,7 @@ ast-azure-plugin/
 ## Development Setup
 
 ### Prerequisites
-- Node.js 20.0 or higher
+- Node.js 24 (matches CI); Node.js 20 must keep working because the `Node20_1` fallback handler ships
 - npm 6.0 or higher
 - Git
 - A Checkmarx One account with OAuth credentials or API Key
@@ -160,7 +160,7 @@ ast-azure-plugin/
 
 3. **Verify Node version:**
    ```bash
-   node --version  # Should be >= 20
+   node --version  # Use 24; code must also run on 20
    ```
 
 ### Build
@@ -254,7 +254,7 @@ import { getConfiguration } from "./Utils";
 
 ### Development Constraints
 
-1. **Node.js Minimum Version**: Primary runtime is Node.js 24 (`Node24` in `cxAstScan/task.json`); keep `Node20_1` as a fallback for agents without Node 24
+1. **Node.js Runtime**: Primary runtime is Node.js 24 (`Node24` in `cxAstScan/task.json`); Node.js 20 (`Node20_1`) must always remain supported and is tested in CI
 2. **CLI Tool**: The Checkmarx One CLI is downloaded at runtime from `download.checkmarx.com` (users must whitelist this domain)
 3. **No Bundling of CLI**: Since v3.0.0+, the CLI tool is not bundled with the plugin to reduce package size
 4. **Azure DevOps Compatibility**: Must work with current and 2-3 prior versions of Azure DevOps

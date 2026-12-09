@@ -2,16 +2,17 @@ import * as path from 'path';
 import * as ttm from 'azure-pipelines-task-lib/mock-test';
 import * as assert from 'assert';
 import './getPluginVersion';
+import './taskJson';
 
-// Run the mock tests on Node 24 to match the task's primary Node24 handler.
-const nodeVersion = 24;
+// Node major for the mock runner; CI runs 20 and 24 so both handlers stay covered.
+const NODE_VERSION = Number(process.env.TASK_NODE_VERSION || 24);
 describe('Task runner test', function () {
 
     it('should be success with api key', async function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'success_api_key.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
@@ -22,7 +23,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'success_waitmode.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
@@ -33,7 +34,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'success_nowait.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
@@ -44,7 +45,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'failure_additional_params.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
@@ -55,7 +56,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'failure_wrong_preset.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
@@ -66,7 +67,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'success_no_cancel.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.succeeded);
         assert.strictEqual(tr.succeeded, true, 'should have succeeded');
@@ -83,7 +84,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const scan = path.join(__dirname, 'success_nowait.js');
         const scanTestRunner: ttm.MockTestRunner = new ttm.MockTestRunner(scan);
-        await scanTestRunner.runAsync(nodeVersion);
+        await scanTestRunner.runAsync(NODE_VERSION);
 
         console.log(scanTestRunner.stdout);
         console.log(scanTestRunner.stderr);
@@ -91,7 +92,7 @@ describe('Task runner test', function () {
 
         const tp = path.join(__dirname, 'success_cancel.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         assert.strictEqual(tr.stdout.indexOf('Canceling scan with ID') >= 0,
@@ -106,7 +107,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'success_cancel.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         assert.strictEqual(tr.stdout.indexOf('Log file not created. Task ended successfully') >= 0,
@@ -118,7 +119,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'success_custom_source_file.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
@@ -129,7 +130,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'success_custom_source_file_with_whitespaces.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
@@ -140,7 +141,7 @@ describe('Task runner test', function () {
         this.timeout(3000000);
         const tp = path.join(__dirname, 'failure_custom_source_file_not_exist_file.js');
         const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp);
-        await tr.runAsync(nodeVersion);
+        await tr.runAsync(NODE_VERSION);
 
         console.log(tr.stdout);
         console.log(tr.stderr);
