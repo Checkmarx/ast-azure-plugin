@@ -25,6 +25,7 @@ jobs:
     permissions:
       contents: read  # for actions/checkout; the branch push and the PR use the GitHub App token
       id-token: write  # for configure-aws-credentials to assume the AWS role via OIDC
+      packages: read  # npm ci installs @Checkmarx/ast-cli-javascript-wrapper-runtime-cli from GitHub Packages
 
     steps:
       - name: Checkout Repository
