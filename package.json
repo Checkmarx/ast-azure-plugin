@@ -5,7 +5,7 @@
   "main": "index.js",
   "repository": "https://github.com/checkmarx/ast-azure-plugin",
   "engines": {
-    "node": ">=16"
+    "node": ">=20"
   },
   "scripts": {
     "build": "tsc -b cxAstScan/tsconfig.json && tsc -b ui/enhancer/tsconfig.json",
@@ -33,8 +33,9 @@
   },
   "overrides": {
     "serialize-javascript": "^7.1.3",
+    "cross-spawn": "^7.1.2",
     "brace-expansion": "2.1.7",
-    "tar": "7.5.21",
+    "tar": "7.5.24",
     "js-yaml": "4.3.2",
     "uuid": "11.1.1",
     "browserslist": "4.28.7",
@@ -44,39 +45,39 @@
     },
     "@humanwhocodes/config-array": {
       "minimatch": {
-        ".": "11.0.1",
+        ".": "11.0.12",
         "brace-expansion": "5.0.12"
       }
     },
     "@eslint/eslintrc": {
       "minimatch": {
-        ".": "11.0.1",
+        ".": "11.0.12",
         "brace-expansion": "5.0.12"
       }
     },
     "eslint": {
       "minimatch": {
-        ".": "11.0.1",
+        ".": "11.0.12",
         "brace-expansion": "5.0.12"
       }
     },
     "glob": {
       "minimatch": {
-        ".": "11.0.1",
+        ".": "11.0.12",
         "brace-expansion": "5.0.12"
       }
     },
     "nyc": {
       "glob": {
-        ".": "14.0.3",
+        ".": "14.0.9",
         "minimatch": {
-          ".": "11.0.1",
+          ".": "11.0.12",
           "brace-expansion": "5.0.12"
         }
       },
       "test-exclude": {
         "minimatch": {
-          ".": "11.0.1",
+          ".": "11.0.12",
           "brace-expansion": "5.0.12"
         }
       }
@@ -84,9 +85,9 @@
     "istanbul-lib-processinfo": {
       "rimraf": {
         "glob": {
-          ".": "14.0.3",
+          ".": "14.0.9",
           "minimatch": {
-            ".": "11.0.1",
+            ".": "11.0.12",
             "brace-expansion": "5.0.12"
           }
         }
