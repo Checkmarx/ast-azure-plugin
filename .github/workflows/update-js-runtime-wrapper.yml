@@ -89,7 +89,8 @@ jobs:
         run: |
           npm ci --ignore-scripts
           cd cxAstScan/
-          npm ci --ignore-scripts
+          # npm install (not npm ci): package.json now has the new wrapper version, so the lock file must be updated
+          npm install --ignore-scripts
 
       - name: Commit Changes
         run: |
