@@ -25,6 +25,7 @@ jobs:
     permissions:
       contents: read  # for actions/checkout; the branch push and the PR use the GitHub App token
       id-token: write  # for configure-aws-credentials to assume the AWS role via OIDC
+      packages: read  # npm ci installs @Checkmarx/ast-cli-javascript-wrapper-runtime-cli from GitHub Packages
 
     steps:
       - name: Checkout Repository
@@ -88,7 +89,8 @@ jobs:
         run: |
           npm ci --ignore-scripts
           cd cxAstScan/
-          npm ci --ignore-scripts
+          # npm install (not npm ci): package.json now has the new wrapper version, so the lock file must be updated
+          npm install --ignore-scripts
 
       - name: Commit Changes
         run: |
@@ -135,6 +137,7 @@ jobs:
         uses: step-security/create-pull-request@50c103da2b9ca12cd5bc013fc6931051a5aa872b # v8.1.1
         with:
           token: ${{ steps.app-token.outputs.token }}
+          sign-commits: true  # commits are created through the API as the App, so GitHub shows them as Verified
           commit-message: Update AST CLI JavaScript Runtime Wrapper to version ${{ env.VERSION }}
           title: Update AST CLI JavaScript Runtime Wrapper to version ${{ env.VERSION }}
           body: |
@@ -149,4 +152,10 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PR_NUMBER: ${{ steps.create_pull_request.outputs.pull-request-number }}
-        run: gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash
+          VERIFIED: ${{ steps.create_pull_request.outputs.pull-request-commits-verified }}
+        run: |
+          if [ "$VERIFIED" = "false" ]; then
+            echo "::error::GitHub does not show the PR commits as verified, so the PR cannot be squash-merged."
+            exit 1
+          fi
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash
