@@ -67,11 +67,17 @@
     }
   ],
   "execution": {
+    "Node24": {
+      "target": "./dist/index.js"
+    },
     "Node20_1": {
       "target": "./dist/index.js"
     }
   },
   "postjobexecution": {
+    "Node24": {
+      "target": "./dist/cleanup.js"
+    },
     "Node20_1": {
       "target": "./dist/cleanup.js"
     }

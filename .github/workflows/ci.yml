@@ -11,8 +11,12 @@ permissions:
 
 jobs:
   integration-tests:
-    name: Integration Tests
+    name: Integration Tests${{ matrix.node == 20 && ' (Node 20)' || '' }}
     runs-on: cx-public-ubuntu-x64
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 24]
     permissions:
       contents: read
       packages: read  # Required to pull @Checkmarx package from GitHub Packages
@@ -35,7 +39,8 @@ jobs:
 
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 20
+          # Node 24 is the primary runtime and Node 20 is the supported fallback, so test both.
+          node-version: ${{ matrix.node }}
           registry-url: https://npm.echohq.com/
 
       - name: Configure registry auth
@@ -78,14 +83,22 @@ jobs:
       # MockTestRunner downloads Node from nodejs.org, which the runner cannot reach.
       # Seed its cache with the Node installed by setup-node so no download is needed.
       - name: Seed task-lib Node cache
+        env:
+          NODE_MAJOR: ${{ matrix.node }}
         run: |
-          DEST="$HOME/azure-pipelines-task-lib/_download/node20"
-          mkdir -p "$DEST/node-v20.13.1-linux-x64/bin"
-          ln -sf "$(command -v node)" "$DEST/node-v20.13.1-linux-x64/bin/node"
+          # Take the version label from task-lib's own table and fail if the active Node is not this major.
+          TABLE=cxAstScan/node_modules/azure-pipelines-task-lib/mock-test.js
+          VER=$(grep -E "^[[:space:]]*${NODE_MAJOR}: 'v[0-9.]+'" "$TABLE" | grep -Eo "v[0-9.]+")
+          [ -n "$VER" ] || { echo "task-lib has no Node ${NODE_MAJOR} entry"; exit 1; }
+          [ "$(node -p 'process.versions.node.split(".")[0]')" = "$NODE_MAJOR" ] || { echo "Active Node is not ${NODE_MAJOR}"; exit 1; }
+          DEST="$HOME/azure-pipelines-task-lib/_download/node${NODE_MAJOR}"
+          mkdir -p "$DEST/node-${VER}-linux-x64/bin"
+          ln -sf "$(command -v node)" "$DEST/node-${VER}-linux-x64/bin/node"
           touch "$DEST.completed"
 
       - name: Run tests
         env:
+          TASK_NODE_VERSION: ${{ matrix.node }}
           CX_CLIENT_ID: ${{ secrets.CX_CLIENT_ID }}
           CX_CLIENT_SECRET: ${{ secrets.CX_CLIENT_SECRET }}
           CX_BASE_URI: ${{ secrets.CX_BASE_URI }}
@@ -96,5 +109,5 @@ jobs:
       - name: Upload coverage
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: coverage-report
+          name: coverage-report-node${{ matrix.node }}
           path: ./coverage
